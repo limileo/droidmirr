@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Droidmirr Screen</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell is-panel-open">
+      <section class="stage">
+        <button id="themeToggleButton" class="theme-toggle" type="button" aria-label="Switch to light mode">
+          <img id="themeToggleIcon" class="theme-toggle-icon" src="/assets/light-mode.svg" alt="" aria-hidden="true" />
+        </button>
+        <div id="videoFrame" class="video-frame">
+          <video id="remoteVideo" autoplay playsinline muted hidden></video>
+        </div>
+        <div id="streamBadge" class="stream-badge" hidden>
+          <span class="badge-dot"></span>
+          <span data-i18n="streamBadge">Sharing</span>
+        </div>
+        <div id="emptyState" class="empty">
+          <div class="pulse"></div>
+          <h1 data-i18n="waitingTitle">Waiting for Android screen</h1>
+          <p data-i18n="waitingHint">Scan the QR code with the Android sender app.</p>
+        </div>
+      </section>
+
+      <button id="panelToggleButton" class="panel-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true">
+        <span class="panel-toggle-icon" aria-hidden="true"></span>
+      </button>
+      <aside class="panel">
+        <div class="panel-scroll">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow" data-i18n="eyebrow">Local receiver</p>
+              <h2 data-i18n="title">Droidmirr Screen</h2>
+            </div>
+            <button id="languageToggleButton" class="language-toggle" type="button" aria-label="Switch language">EN</button>
+          </div>
+          <img id="qr" class="qr" alt="Pairing QR code" />
+          <button id="fullscreenButton" class="qr-action" type="button" data-i18n="fullScreen">Full screen</button>
+          <dl class="details">
+            <div>
+              <dt data-i18n="statusLabel">Status</dt>
+              <dd>
+                <div id="status">Starting</div>
+                <div id="statusNote" class="status-note"></div>
+              </dd>
+            </div>
+            <div>
+              <dt data-i18n="receiverLabel">Receiver</dt>
+              <dd>
+                <div class="host-select-wrap">
+                  <select id="hostSelect" class="host-select" aria-label="Receiver address"></select>
+                  <span class="host-select-arrow" aria-hidden="true"></span>
+                </div>
+                <div class="receiver-row">
+                  <span id="receiverUrl" class="receiver-url">-</span>
+                  <button id="copyReceiverButton" class="mini-button" type="button" data-i18n="copy">Copy</button>
+                </div>
+              </dd>
+            </div>
+            <div>
+              <dt data-i18n="sessionLabel">Session</dt>
+              <dd id="sessionId">-</dd>
+            </div>
+            <div>
+              <dt data-i18n="resolutionLabel">Resolution</dt>
+              <dd>
+                <div class="quality-toggle" aria-label="Resolution">
+                  <button class="quality-option" type="button" data-quality="smooth" data-i18n="smooth">Smooth</button>
+                  <button class="quality-option is-selected" type="button" data-quality="standard" data-i18n="standard">Standard</button>
+                  <button class="quality-option" type="button" data-quality="high" data-i18n="high">High</button>
+                </div>
+              </dd>
+            </div>
+            <div class="debug-section" hidden>
+              <dt data-i18n="diagnosticsLabel">Diagnostics</dt>
+              <dd>
+                <ul id="diagnosticsList" class="diagnostics-list"></ul>
+              </dd>
+            </div>
+          </dl>
+          <div class="actions">
+            <button id="debugToggleButton" class="secondary" type="button" data-i18n="showDebug">Show diagnostics</button>
+            <button id="stopButton" class="danger" type="button" disabled data-i18n="stopSharing">Stop sharing</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <div id="aboutModal" class="about-backdrop" hidden>
+      <section class="about-modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+        <button id="aboutCloseButton" class="about-close" type="button" data-i18n-aria="closeAbout" aria-label="Close">
+          <span aria-hidden="true"></span>
+        </button>
+        <div class="about-brand">
+          <img class="about-icon" src="/assets/app-icon.png" alt="" aria-hidden="true" />
+          <div>
+            <h2 id="aboutTitle">Droidmirr Screen</h2>
+            <p><span data-i18n="aboutVersion">Version</span> 0.1.0</p>
+          </div>
+        </div>
+        <p class="about-summary" data-i18n="aboutSummary">
+          Wireless Android screen sharing for local demos on Mac.
+        </p>
+        <dl class="about-list">
+          <div>
+            <dt data-i18n="aboutConnectionTitle">Connection</dt>
+            <dd data-i18n="aboutConnectionText">QR pairing over local Wi-Fi. No remote account required.</dd>
+          </div>
+          <div>
+            <dt data-i18n="aboutPrivacyTitle">Privacy</dt>
+            <dd data-i18n="aboutPrivacyText">Screen video is received by this Mac on the current Wi-Fi network.</dd>
+          </div>
+          <div>
+            <dt data-i18n="aboutSupportTitle">Support</dt>
+            <dd data-i18n="aboutSupportText">Use diagnostics in the receiver panel when connection status needs checking.</dd>
+          </div>
+      </dl>
+      <div class="about-links">
+          <a href="https://droidmirr.limi.art" data-open-external data-i18n="aboutWebsite">Website</a>
+          <a href="https://x.com/000Limi" data-open-external>
+            <span class="about-link-icon" aria-hidden="true">X</span>
+            <span data-i18n="aboutXLink">X</span>
+          </a>
+      </div>
+        <p class="about-footnote" data-i18n="aboutCopyright">
+          Copyright 2026 Droidmirr. Built for Android to Mac screen sharing.
+        </p>
+      </section>
+    </div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

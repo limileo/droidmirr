@@ -1,0 +1,45 @@
+name: Bug report
+description: Report something that is broken or unreliable
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the macOS receiver
+        2. Scan the QR code from Android
+        3. Start sharing
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        macOS version:
+        Android device:
+        Android version:
+        Droidmirr version:
+        Network type: same Wi-Fi / phone hotspot / guest Wi-Fi
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Add screenshots, screen recordings, or diagnostic panel details if possible.
